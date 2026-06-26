@@ -1,0 +1,6 @@
+{
+  "name": "Özel Güvenlik Nöbet Takip",
+  "description": "2 Gündüz, 2 Gece, 2 İzin vardiya düzenine göre çalışan özel güvenlik görevlileri için nöbet takvimi, vardiya hesaplayıcı ve nöbet günlüğü takip uygulaması.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

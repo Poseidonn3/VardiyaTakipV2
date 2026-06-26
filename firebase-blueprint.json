@@ -1,0 +1,41 @@
+{
+  "entities": {
+    "ShiftLog": {
+      "title": "Shift Log",
+      "description": "User notes, incidents, and manual overrides for a specific shift date.",
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "The date of the shift (YYYY-MM-DD)"
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional notes or comments about the shift"
+        },
+        "overrideShift": {
+          "type": "string",
+          "enum": ["gunduz", "gece", "izin", "ek_gunduz", "ek_gece"],
+          "description": "Manual shift type override for this date (if swapped or extra shift)"
+        },
+        "incidents": {
+          "type": "array",
+          "description": "List of incident logs or security patrol highlights"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the log was last updated"
+        }
+      },
+      "required": ["date", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/shifts/{date}": {
+      "schema": "ShiftLog",
+      "description": "Collection of shift logs indexed by date."
+    }
+  }
+}
